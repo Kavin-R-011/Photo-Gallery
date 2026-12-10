@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe4c4">
+  <title>Kavin's Photo Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <h1>Kavin's Gallery</h1>
+    <div class="menu-bar">
+      <a href="Gallery.html">Home</a>
+      <a href="#albums">Gallery</a>
+      <button class="menu-btn" id="menuOpen" type="button" aria-controls="sideNav" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+
+  <aside class="side-nav" id="sideNav" aria-label="Side navigation" aria-hidden="true">
+    <button class="close-nav" id="menuClose" type="button" aria-label="Close menu">✕</button>
+    <div class="side-nav-contents">
+      <a href="Gallery.html">Home</a>
+      <a href="#albums">Gallery</a>
+      <a href="#about">About</a>
+      <a href="mailto:">Contact</a>
+      <button class="more-btn" id="moreButton" type="button">More</button>
+    </div>
+  </aside>
+
+  <main>
+    <form class="search-area" id="searchForm" role="search">
+      <input class="search-input" id="searchInput" type="search" placeholder="Search photos..." aria-label="Search photos">
+      <button class="search-btn" type="submit">Search</button>
+    </form>
+
+    <section class="upload-section" aria-labelledby="uploadTitle">
+      <h2 id="uploadTitle">View Your Own Photos</h2>
+      <p>Choose a photo from your device and it will appear in the gallery below.</p>
+      <label class="upload-label" for="photoInput">Choose Photo(s)</label>
+      <input id="photoInput" class="photo-input" type="file" accept="image/*" multiple>
+      <p class="upload-note">Your photos are previewed in this browser only. They are not uploaded to a server.</p>
+    </section>
+
+    <section class="album-container" id="albums" aria-label="Photo gallery">
+    </section>
+    <p class="no-results" id="noResults" role="status">No photos found.</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image preview">Close ✕</button>
+    <img id="lightboxImage" src="" alt="Expanded gallery image">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
